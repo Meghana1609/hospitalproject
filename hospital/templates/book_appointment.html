@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Book Appointment{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-primary">Book Appointment</h2>
+
+    <form method="post" class="card p-4 shadow-sm">
+        {% csrf_token %}
+        <div class="mb-3">
+            {{ form.patient_name.label_tag }} {{ form.patient_name }}
+        </div>
+        <div class="mb-3">
+            {{ form.patient_age.label_tag }} {{ form.patient_age }}
+        </div>
+        <div class="mb-3">
+            {{ form.patient_contact.label_tag }} {{ form.patient_contact }}
+        </div>
+        <div class="mb-3">
+            {{ form.disease.label_tag }} {{ form.disease }}
+        </div>
+        <div class="mb-3">
+            {{ form.doctor.label_tag }} {{ form.doctor }}
+        </div>
+        <div class="mb-3">
+            <label for="id_appointment_date">Appointment Date:</label>
+            <input type="date" id="id_appointment_date" name="appointment_date" class="form-control" readonly>
+        </div>
+        <div class="mb-3">
+            <label for="id_appointment_time">Appointment Time:</label>
+            <input type="time" id="id_appointment_time" name="appointment_time" class="form-control" readonly>
+        </div>
+
+
+        <button type="submit" class="btn btn-success">Confirm Appointment</button>
+    </form>
+
+    <!-- Optional: Display form errors -->
+    {% if form.errors %}
+        <div class="alert alert-danger mt-3">
+            <strong>There were errors in the form:</strong>
+            <ul>
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <!-- Optional: Doctor availability JSON debug -->
+    <script>
+        const doctorAvailability = JSON.parse('{{ doctor_availability_json|escapejs }}');
+        const doctorSelect = document.getElementById('id_doctor');
+        const dateInput = document.getElementById('id_appointment_date');
+        const timeInput = document.getElementById('id_appointment_time');
+
+        function updateAppointmentSlot() {
+            const docId = doctorSelect.value;
+            const slot = doctorAvailability[docId];
+            if (slot) {
+                dateInput.value = slot.date;
+                timeInput.value = slot.time;
+            } else {
+                dateInput.value = "";
+                timeInput.value = "";
+            }
+        }
+
+    // Run on load and on doctor change
+    window.addEventListener('load', updateAppointmentSlot);
+    doctorSelect.addEventListener('change', updateAppointmentSlot);
+</script>
+
+
+</div>
+{% endblock %}

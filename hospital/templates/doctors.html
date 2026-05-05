@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+{% block content %}
+<h2>Our Doctors</h2>
+<div class="row">
+    {% for doctor in doctors %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Dr. {{ doctor.name }}</h5>
+                <p class="card-text">
+                    <strong>Specialization:</strong> {{ doctor.get_specialization_display }}<br>
+                    {% if doctor.next_available_slot %}
+                        <strong>Available:</strong>
+                        {{ doctor.next_available_slot.available_date }} at {{ doctor.next_available_slot.available_time }}<br>
+                    {% else %}
+                        <strong>Available:</strong> <span class="text-danger">No slots</span><br>
+                    {% endif %}
+                    <strong>Contact:</strong> {{ doctor.contact }}
+                </p>
+                <a href="{% url 'book_appointment_doctor' doctor.id %}" class="btn btn-primary">Book Appointment</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            No doctors available at the moment.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}    
+</body>
+</html>

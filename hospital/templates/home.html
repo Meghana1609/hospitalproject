@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Header Section -->
+    <div class="text-center mb-4">
+        <h1 class="display-4 text-danger fw-bold">Welcome To Hospital Management System</h1>
+        <p class="lead text-secondary">Efficient healthcare management at your fingertips</p>
+        <hr class="w-25 mx-auto border-danger">
+    </div>
+    <div class="text-center mt-4">
+        <img src="{% static 'images/stethoscope_heart.png' %}"
+             alt="Stethoscope"
+             class="img-fluid"
+             style="max-height: 250px;">
+    </div>
+    <!-- Emergency Contacts -->
+    <div class="row text-success fw-semibold mb-5 justify-content-center">
+        <div class="col-md-3 text-center">
+            <h5>HELP LINE</h5>
+            <p>040-26584587</p>
+        </div>
+        <div class="col-md-3 text-center">
+            <h5>EMERGENCY</h5>
+            <p>9951849651</p>
+        </div>
+        <div class="col-md-3 text-center">
+            <h5>AMBULANCE</h5>
+            <p>9485746923</p>
+        </div>
+    </div>
+
+    
+    
+
+    <!-- Services Section -->
+    <div class="mb-5">
+        <h2 class="text-center text-dark mb-4">Our Services</h2>
+        <div class="row">
+            {% for service in services %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 shadow border-0">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{ service.name }}</h5>
+                        <p class="card-text">{{ service.description }}</p>
+                        <div class="text-end text-muted fw-semibold">Price: ₹{{ service.price }}</div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted">No services available at the moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    
+</div>
+{% endblock %}
