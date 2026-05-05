@@ -16,7 +16,6 @@ filelock==3.18.0
 fonttools==4.58.0
 gunicorn==26.0.0
 ipykernel==6.29.5
-ipython==9.3.0
 ipython_pygments_lexers==1.1.1
 jedi==0.19.2
 jupyter_client==8.6.3
